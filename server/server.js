@@ -562,6 +562,10 @@ mongoose.connect(MONGO_URI)
     console.warn(`The frontend will continue operating seamlessly.\n`);
   });
 
-app.listen(PORT, () => {
-  console.log(`🚀 FootWear Hub Local MongoDB API server running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 FootWear Hub Local MongoDB API server running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
