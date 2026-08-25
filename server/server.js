@@ -552,6 +552,9 @@ async function seedLocalMongoDB() {
 // START LOCAL MONGODB SERVER
 // ============================================
 const connectDB = async () => {
+  if (mongoose.connection.readyState >= 1) {
+    return;
+  }
   try {
     await mongoose.connect(MONGO_URI);
     const isAtlas = MONGO_URI.includes('mongodb+srv');
