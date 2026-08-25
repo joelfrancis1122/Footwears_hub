@@ -195,7 +195,7 @@ app.get('/api/health', async (req, res) => {
     };
     res.json({
       status: isConnected ? 'connected' : 'connecting',
-      database: 'Local PC MongoDB (mongodb://127.0.0.1:27017/footwear_db)',
+      database: MONGO_URI.includes('mongodb+srv') ? 'MongoDB Atlas (Cloud)' : 'Local MongoDB Server',
       collections: counts,
     });
   } catch (err) {
@@ -550,15 +550,19 @@ async function seedLocalMongoDB() {
 // ============================================
 mongoose.connect(MONGO_URI)
   .then(() => {
+    const isAtlas = MONGO_URI.includes('mongodb+srv');
     console.log(`\n======================================================`);
-    console.log(`🍃 Connected to Local PC MongoDB at: ${MONGO_URI}`);
+    console.log(`🍃 Connected to ${isAtlas ? 'MongoDB Atlas (Cloud Database)' : 'Local MongoDB Server'}`);
     console.log(`======================================================\n`);
     seedLocalMongoDB();
   })
   .catch((err) => {
-    console.warn(`\n⚠️ Local MongoDB Connection Notice:`);
-    console.warn(`Could not connect to mongodb://127.0.0.1:27017 (${err.message}).`);
-    console.warn(`Make sure MongoDB Service (mongod) is running on your Windows PC.`);
+    const isAtlas = MONGO_URI.includes('mongodb+srv');
+    console.warn(`\n⚠️ MongoDB Connection Error:`);
+    console.warn(`Could not connect to ${isAtlas ? 'MongoDB Atlas' : 'Local MongoDB Server'} (${err.message}).`);
+    if (!isAtlas) {
+      console.warn(`Make sure MongoDB Service (mongod) is running on your Windows PC.`);
+    }
     console.warn(`The frontend will continue operating seamlessly.\n`);
   });
 
