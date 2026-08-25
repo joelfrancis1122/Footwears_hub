@@ -35,6 +35,9 @@ export const api = {
   async checkHealth() {
     return await request('/health');
   },
+  async getHydrationData() {
+    return await request('/hydrate');
+  },
 
   // Products
   async getProducts() {

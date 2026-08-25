@@ -342,43 +342,69 @@ export function AppProvider({ children }) {
         setIsLocalMongoServerUp(true);
         console.log('🍃 Local PC MongoDB Backend Connected: http://localhost:5000/api');
 
-        const [products, sales, customers, stores, transfers, expenses, suppliers, staff, discounts, settingsDoc, returnsFromLocal] = await Promise.all([
-          api.getProducts(),
-          api.getSales(),
-          api.getCustomers(),
-          api.getStores(),
-          api.getTransfers(),
-          api.getExpenses(),
-          api.getSuppliers(),
-          api.getStaff(),
-          api.getDiscounts(),
-          api.getSettings(),
+        const [hydration, returnsFromLocal] = await Promise.all([
+          api.getHydrationData(),
           mongo.returns.find({}, { sort: { createdAt: -1 } }),
         ]);
 
-        dispatch({
-          type: ACTIONS.HYDRATE_DATA,
-          payload: {
-            products: products || [],
-            sales: (sales || []).map(s => {
-              if (s && s.type !== 'refund' && (s.total < 0 || (s.invoiceNumber && s.invoiceNumber.startsWith('RFN-')))) {
-                return { ...s, type: 'refund' };
-              }
-              return s;
-            }),
-            returns: returnsFromLocal || [],
-            customers: customers || [],
-            stores: stores?.length ? stores : seedStores,
-            transfers: transfers || [],
-            expenses: expenses || [],
-            suppliers: suppliers || [],
-            staff: staff || [],
-            discounts: discounts || [],
-            settings: settingsDoc || seedSettings,
-            isMongoConnected: true,
-          },
-        });
-        return;
+        let hydrationData = hydration;
+        if (!hydrationData) {
+          console.warn('Hydration endpoint returned null/error. Fetching from individual endpoints...');
+          try {
+            const [products, sales, customers, stores, transfers, expenses, suppliers, staff, discounts, settingsDoc] = await Promise.all([
+              api.getProducts(),
+              api.getSales(),
+              api.getCustomers(),
+              api.getStores(),
+              api.getTransfers(),
+              api.getExpenses(),
+              api.getSuppliers(),
+              api.getStaff(),
+              api.getDiscounts(),
+              api.getSettings(),
+            ]);
+            hydrationData = {
+              products,
+              sales,
+              customers,
+              stores,
+              transfers,
+              expenses,
+              suppliers,
+              staff,
+              discounts,
+              settings: settingsDoc,
+            };
+          } catch (e) {
+            console.error('Failed to fetch from individual endpoints:', e);
+          }
+        }
+
+        if (hydrationData) {
+          dispatch({
+            type: ACTIONS.HYDRATE_DATA,
+            payload: {
+              products: hydrationData.products || [],
+              sales: (hydrationData.sales || []).map(s => {
+                if (s && s.type !== 'refund' && (s.total < 0 || (s.invoiceNumber && s.invoiceNumber.startsWith('RFN-')))) {
+                  return { ...s, type: 'refund' };
+                }
+                return s;
+              }),
+              returns: returnsFromLocal || [],
+              customers: hydrationData.customers || [],
+              stores: hydrationData.stores?.length ? hydrationData.stores : seedStores,
+              transfers: hydrationData.transfers || [],
+              expenses: hydrationData.expenses || [],
+              suppliers: hydrationData.suppliers || [],
+              staff: hydrationData.staff || [],
+              discounts: hydrationData.discounts || [],
+              settings: hydrationData.settings || seedSettings,
+              isMongoConnected: true,
+            },
+          });
+          return;
+        }
       }
 
       // 2. Fallback to Local MongoDB Client Engine

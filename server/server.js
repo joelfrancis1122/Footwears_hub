@@ -206,6 +206,38 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.get('/api/hydrate', async (req, res) => {
+  try {
+    const [products, sales, customers, stores, transfers, expenses, suppliers, staff, discounts, settingsDoc] = await Promise.all([
+      Product.find().sort({ createdAt: -1 }),
+      Sale.find().sort({ createdAt: -1 }),
+      Customer.find().sort({ createdAt: -1 }),
+      Store.find().sort({ createdAt: -1 }),
+      Transfer.find().sort({ createdAt: -1 }),
+      Expense.find().sort({ createdAt: -1 }),
+      Supplier.find().sort({ createdAt: -1 }),
+      Staff.find().sort({ createdAt: -1 }),
+      Discount.find().sort({ createdAt: -1 }),
+      Setting.findOne({ key: 'global_settings' }),
+    ]);
+
+    res.json({
+      products,
+      sales,
+      customers,
+      stores,
+      transfers,
+      expenses,
+      suppliers,
+      staff,
+      discounts,
+      settings: settingsDoc
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Products
 app.get('/api/products', async (req, res) => {
   try {
