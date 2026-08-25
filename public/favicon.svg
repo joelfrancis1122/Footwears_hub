@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Brand Purple to Teal Gradient -->
+    <linearGradient id="favicon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c6aff" />
+      <stop offset="100%" stop-color="#00d4aa" />
+    </linearGradient>
+  </defs>
+  <!-- Background Card -->
+  <rect width="512" height="512" rx="140" fill="url(#favicon-grad)" />
+  
+  <!-- Minimalist Shoe Silhouette -->
+  <g transform="translate(56, 75) scale(0.78)" fill="#ffffff">
+    <!-- Outer Sneaker Shape -->
+    <path d="M440 280 C360 140, 320 120, 240 120 C180 120, 140 160, 100 200 C60 240, 40 280, 40 320 L 40 360 L 400 360 C420 360, 440 320, 440 280 Z" />
+    
+    <!-- Sporty Sole Cutout -->
+    <path d="M30 370 L 410 370 C420 370, 430 380, 420 395 C380 430, 280 440, 150 440 C70 440, 40 420, 30 395 C25 380, 25 370, 30 370 Z" fill="rgba(255, 255, 255, 0.45)" />
+    
+    <!-- Dynamic stripe detail in brand color -->
+    <path d="M160 210 C 220 210, 280 250, 300 300" stroke="#7c6aff" stroke-width="16" stroke-linecap="round" fill="none" />
+    <path d="M190 190 C 240 190, 290 230, 310 270" stroke="#7c6aff" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.7" />
+  </g>
+</svg>

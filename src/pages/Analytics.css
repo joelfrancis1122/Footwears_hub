@@ -1,0 +1,174 @@
+/* ============================================
+   ANALYTICS — Page Styles
+   ============================================ */
+
+.analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.analytics-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.analytics-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+
+.analytics-filters {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.analytics-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-secondary);
+}
+
+.analytics-filter-item select {
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.analytics-filter-item select option {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.analytics-charts-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-4);
+}
+
+.analytics-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.analytics-card-header h3 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.analytics-empty {
+  width: 100%;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  padding: var(--space-12) 0;
+  font-size: var(--font-size-sm);
+}
+
+.analytics-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.analytics-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.analytics-product-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-glass);
+  border-radius: var(--border-radius-md);
+  transition: background var(--transition-fast);
+}
+
+.analytics-product-row:hover {
+  background: var(--color-bg-glass-hover);
+}
+
+.analytics-rank {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-primary);
+  width: 24px;
+}
+
+.analytics-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.analytics-product-info strong {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.analytics-product-info span {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.analytics-product-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.analytics-product-rev {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .analytics-charts-grid,
+  .analytics-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .analytics-header {
+    flex-direction: column;
+  }
+  .analytics-filters {
+    width: 100%;
+  }
+  .analytics-filter-item {
+    flex: 1;
+  }
+}

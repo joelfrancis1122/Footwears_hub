@@ -1,0 +1,17 @@
+.finance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.finance__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 768px) {
+  .finance__stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,62 @@
+/* ============================================
+   BADGE — Common Component
+   ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-full);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.badge--sm {
+  font-size: var(--font-size-xs);
+  padding: 3px 8px;
+}
+
+.badge--md {
+  font-size: var(--font-size-sm);
+  padding: 4px 12px;
+}
+
+/* ---- Variants ---- */
+.badge--default {
+  background: var(--color-bg-glass-hover);
+  color: var(--color-text-secondary);
+}
+
+.badge--primary {
+  background: var(--color-accent-primary-light);
+  color: var(--color-accent-primary);
+}
+
+.badge--success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.badge--warning {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.badge--danger {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.badge--info {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+/* ---- Dot ---- */
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

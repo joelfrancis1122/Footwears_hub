@@ -1,0 +1,107 @@
+/* ============================================
+   APP LAYOUT — Root Layout Styles & Responsiveness
+   ============================================ */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--transition-base);
+  background-color: var(--color-bg-primary);
+}
+
+.app-content {
+  flex: 1;
+  padding: var(--page-padding);
+  max-width: var(--page-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* When sidebar is collapsed on desktop */
+.sidebar--collapsed ~ .app-main {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Mobile Bottom Navigation Bar (Hidden on desktop) */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ---- Responsive Viewports ---- */
+@media (max-width: 1024px) {
+  .app-content {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0 !important;
+    padding-bottom: 72px; /* Space for bottom nav */
+  }
+
+  .app-content {
+    padding: var(--space-4);
+  }
+
+  /* Bottom Navigation Bar for Mobile Phones */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--color-bg-sidebar);
+    border-top: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: var(--z-header);
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 8px;
+  }
+
+  .mobile-bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--color-text-tertiary);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    flex: 1;
+  }
+
+  .mobile-bottom-nav__item.active {
+    color: var(--color-accent-primary);
+  }
+
+  .mobile-bottom-nav__item--pos {
+    position: relative;
+    top: -8px;
+  }
+
+  .mobile-pos-pill {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(124, 106, 255, 0.4);
+  }
+}

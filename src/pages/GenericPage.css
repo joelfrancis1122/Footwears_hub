@@ -1,0 +1,47 @@
+/* ============================================
+   GENERIC PAGE — Shared styles for simple CRUD pages
+   ============================================ */
+
+.generic-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.generic-page__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.generic-page__toolbar .input-group {
+  min-width: 250px;
+}
+
+.generic-page__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .generic-page__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .generic-page__toolbar .input-group {
+    min-width: 100%;
+  }
+  .generic-page__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .generic-page__stats {
+    grid-template-columns: 1fr;
+  }
+}
