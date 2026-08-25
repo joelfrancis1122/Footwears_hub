@@ -15,6 +15,18 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/footwear_d
 app.use(cors());
 app.use(express.json());
 
+// Middleware to strip immutable MongoDB fields on update requests to avoid validation errors
+app.use((req, res, next) => {
+  if (req.method === 'PUT' && req.body) {
+    delete req.body._id;
+    delete req.body.id;
+    delete req.body.__v;
+    delete req.body.createdAt;
+    delete req.body.updatedAt;
+  }
+  next();
+});
+
 // ============================================
 // MONGOOSE SCHEMAS & MODELS
 // ============================================
