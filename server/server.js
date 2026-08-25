@@ -548,23 +548,39 @@ async function seedLocalMongoDB() {
 // ============================================
 // START LOCAL MONGODB SERVER
 // ============================================
-mongoose.connect(MONGO_URI)
-  .then(() => {
+const connectDB = async () => {
+  try {
+    await mongoose.connect(MONGO_URI);
     const isAtlas = MONGO_URI.includes('mongodb+srv');
     console.log(`\n======================================================`);
     console.log(`🍃 Connected to ${isAtlas ? 'MongoDB Atlas (Cloud Database)' : 'Local MongoDB Server'}`);
     console.log(`======================================================\n`);
     seedLocalMongoDB();
-  })
-  .catch((err) => {
+  } catch (err) {
     const isAtlas = MONGO_URI.includes('mongodb+srv');
     console.warn(`\n⚠️ MongoDB Connection Error:`);
     console.warn(`Could not connect to ${isAtlas ? 'MongoDB Atlas' : 'Local MongoDB Server'} (${err.message}).`);
-    if (!isAtlas) {
-      console.warn(`Make sure MongoDB Service (mongod) is running on your Windows PC.`);
+    
+    if (isAtlas) {
+      console.warn(`Attempting automatic fallback to Local MongoDB (mongodb://127.0.0.1:27017/footwear_db)...`);
+      try {
+        await mongoose.connect('mongodb://127.0.0.1:27017/footwear_db');
+        console.log(`\n======================================================`);
+        console.log(`🍃 Connected to Fallback Local MongoDB Server`);
+        console.log(`======================================================\n`);
+        seedLocalMongoDB();
+      } catch (fallbackErr) {
+        console.error(`❌ Fallback failed: Could not connect to Local MongoDB (${fallbackErr.message})`);
+        console.warn(`Make sure MongoDB Service (mongod) is running on your Windows PC.\n`);
+      }
+    } else {
+      console.warn(`Make sure MongoDB Service (mongod) is running on your PC.`);
+      console.warn(`The frontend will continue operating seamlessly.\n`);
     }
-    console.warn(`The frontend will continue operating seamlessly.\n`);
-  });
+  }
+};
+
+connectDB();
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
