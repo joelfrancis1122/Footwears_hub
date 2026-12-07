@@ -1,16 +1,50 @@
-# React + Vite
+# FOOTSTOCK · Footwear Inventory Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A Next.js (App Router) footwear inventory management application backed by serverless API routes and MongoDB (Mongoose).
 
-Currently, two official plugins are available:
+## Features
+- **Dashboard**: Total pairs in stock, models count, low-stock and out-of-stock alerts, quick actions, and dark/light theme toggle.
+- **Inventory**: Search and filter by department, category, brand, colour, size, and stock status; quick `+1` / `−1` / minimum preset adjustments; per-colour MRP and compressed image uploads with full-screen photo preview.
+- **Restock / Purchase Planner**: Lists low-stock and out-of-stock variants with calculated purchase quantities and CSV export.
+- **Categories & Brands**: Department-scoped category management (with archiving) and brand management (with cascading renames).
+- **Stock History**: Full transaction log of stock receipts, sales, manual adjustments, and removals with CSV export.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- Next.js 15 (App Router) + React 19 + TypeScript
+- Next.js Serverless API Route Handlers (`src/app/api/...`)
+- MongoDB with Mongoose (`src/models/Footstock.ts`)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Expanding the Oxlint configuration
+2. Create `.env.local` (see `.env.example`):
+   ```env
+   MONGO_URI=your_mongodb_connection_string
+   PORT=5000
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. Run the development server (runs on port `5000`):
+   ```bash
+   npm run dev
+   ```
+
+4. Build and start for production:
+   ```bash
+   npm run build
+   npm start
+   ```
+
+## Serverless API Routes
+- `GET /api/health` — Verify MongoDB connectivity
+- `GET /api/inventory` — Fetch categories, brands, models, and stock history
+- `GET, POST /api/models` — List or create footwear models
+- `PATCH, DELETE /api/models/[id]` — Update model details, colours, photos, MRP, sizes, presets, or remove model
+- `POST /api/stock/adjust` — Atomic stock in/out/set adjustments with history logging
+- `GET, POST, PATCH, DELETE /api/categories` — Manage department categories
+- `GET, POST, PATCH, DELETE /api/brands` — Manage brands
+- `GET /api/history` — Fetch stock transaction history
+- `POST /api/import` — Import local browser `footstock_v1` data into MongoDB
